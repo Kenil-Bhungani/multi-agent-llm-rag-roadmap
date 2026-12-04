@@ -1,0 +1,5 @@
+Company: Greenwheel Cycles
+Description: Family-run bicycle shop with 12 employees in one city. Sells and repairs city and e-bikes. Customers complain that repair booking is slow because everything is done by phone and paper. Customer data is kept in spreadsheets.
+Objectives: Improve customer experience; grow online sales; reduce time spent on repair administration.
+Challenges: Manual repair booking; no single view of customers; no webshop.
+Constraints: Budget up to 120,000 EUR; small team with limited digital skills.

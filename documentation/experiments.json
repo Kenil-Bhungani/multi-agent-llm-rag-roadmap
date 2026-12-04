@@ -1,0 +1,104 @@
+{
+  "environment": "demo mode (no API keys); lexical embedder fallback unless sentence-transformers installed",
+  "index_build_s": 0.35,
+  "chunks": 190,
+  "embedder": "lexical-hashed-tfidf",
+  "vector_backend": "faiss",
+  "documents": [
+    "Digital-Business-Transformation-a-Conceptual-Framework.pdf",
+    "Digital-Transformation-Canvas-Marc-Peter-English.pdf",
+    "The-Digital-Transformation-Canvas-a-Conceptual-Framework-for-2024-Business.pdf"
+  ],
+  "index_reload_s": 0.01,
+  "second_start": "loaded",
+  "retrieval": [
+    {
+      "query": "Why transform",
+      "ms": 0.6,
+      "top_score": 0.0912,
+      "sources": [
+        "Elia et al. (2024)",
+        "Wade (2015)"
+      ]
+    },
+    {
+      "query": "Canvas fields",
+      "ms": 0.5,
+      "top_score": 0.1981,
+      "sources": [
+        "Peter (2018)"
+      ]
+    },
+    {
+      "query": "Pillars/pitfalls",
+      "ms": 0.4,
+      "top_score": 0.1403,
+      "sources": [
+        "Elia et al. (2024)"
+      ]
+    },
+    {
+      "query": "Roadmap",
+      "ms": 0.6,
+      "top_score": 0.1947,
+      "sources": [
+        "Elia et al. (2024)",
+        "Peter (2018)",
+        "Wade (2015)"
+      ]
+    }
+  ],
+  "pipeline": {
+    "economy": {
+      "seconds": 0.05,
+      "model_calls_recorded": 4,
+      "demo_calls": 4,
+      "live_llm_calls": 0,
+      "initiatives": 8,
+      "evaluator_score": 98.0,
+      "findings": 1,
+      "log": [
+        "Long document truncated by rule (demo mode, no summarisation call)",
+        "Two-stage generation: draft created by the economical model",
+        "Refinement skipped (mode=economy, no blocking issues) - saved 1 LLM call",
+        "Evaluator LLM critique skipped (demo mode: LLM critique not available); deterministic checks only"
+      ]
+    },
+    "balanced": {
+      "seconds": 0.03,
+      "model_calls_recorded": 4,
+      "demo_calls": 4,
+      "live_llm_calls": 0,
+      "initiatives": 8,
+      "evaluator_score": 98.0,
+      "findings": 1,
+      "log": [
+        "Long document truncated by rule (demo mode, no summarisation call)",
+        "Two-stage generation: draft created by the economical model",
+        "Refinement skipped (mode=balanced, no blocking issues) - saved 1 LLM call",
+        "Evaluator LLM critique skipped (demo mode: LLM critique not available); deterministic checks only"
+      ]
+    },
+    "quality": {
+      "seconds": 0.03,
+      "model_calls_recorded": 5,
+      "demo_calls": 5,
+      "live_llm_calls": 0,
+      "initiatives": 8,
+      "evaluator_score": 98.0,
+      "findings": 1,
+      "log": [
+        "Long document truncated by rule (demo mode, no summarisation call)",
+        "Two-stage generation: draft created by the economical model",
+        "Refinement stage executed by stronger model (1 evaluator findings fed back)",
+        "Evaluator LLM critique skipped (demo mode: LLM critique not available); deterministic checks only"
+      ]
+    }
+  },
+  "repeat_run_quality": {
+    "seconds": 0.03,
+    "cached_calls": 5,
+    "cache_hits": 17
+  },
+  "sample_output_note": "DEMO MODE (rule-based, not LLM) output on the supplied Bikeshop business document."
+}

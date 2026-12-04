@@ -1,0 +1,62 @@
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Python virtual environments
+.venv/
+.venv_broken_20261204/
+venv/
+env/
+
+# Python cache and test files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+.cache/
+cache/
+tmp/
+temp/
+
+# Local data and generated RAG files
+data/cache/
+data/history/
+data/vector_db/
+data/corpus/
+
+# Copyrighted or externally sourced example material
+data/examples/DigitalProf*
+data/examples/sample_output/
+
+# Generated exports
+exports/*
+!exports/.gitkeep
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Internal academic submission checklist
+SUBMISSION_CHECKLIST.md
+
+# Outdated or assignment-specific deliverables
+documentation/Project_Report.pdf
+documentation/Project_Presentation.pptx
+documentation/report_src/
+documentation/Presentation_Script.md
