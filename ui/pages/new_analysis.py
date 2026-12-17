@@ -16,13 +16,13 @@ def render():
     if "form" not in st.session_state:
         st.session_state["form"] = {}
     f = st.session_state["form"]
-    if st.button("Load example: Alexandra's Bikeshop (supplied business document)"):
+    if st.button("Load example"):
         ex = svc.example_input()
         st.session_state["form"] = f = ex.model_dump()
         st.rerun()
     left, right = st.columns([3, 2])
     with left:
-        name = st.text_input("Company name", f.get("company_name", ""), placeholder="e.g. Alexandra's Bikeshop")
+        name = st.text_input("Company name", f.get("company_name", ""), placeholder="e.g. car shop")
         desc = st.text_area("Company description", f.get("description", ""), height=130, placeholder="What the company does, its size, market and current situation.")
         obj = st.text_area("Business objectives (one per line)", f.get("objectives", ""), height=90)
         chal = st.text_area("Operational challenges (one per line)", f.get("challenges", ""), height=90)

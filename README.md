@@ -1,223 +1,361 @@
 # Roadmap Studio
+### Multi-Agent, Multi-LLM RAG Platform for Digital Transformation Roadmap Generation
 
-**A Multi-Agent, Multi-LLM RAG Platform for Digital Transformation Roadmap Generation**
+Roadmap Studio is an AI-powered application designed to transform business descriptions into structured digital transformation roadmaps. It combines specialised AI agents, Retrieval-Augmented Generation (RAG), multi-provider LLM orchestration and responsible AI principles to support strategic decision-making.
 
-Roadmap Studio is a Streamlit application that transforms a business description into a structured digital transformation roadmap. It combines local Retrieval-Augmented Generation (RAG), specialised AI agents, multi-provider model routing and responsible AI principles.
+The platform analyses organisational contexts, identifies transformation opportunities, evaluates business capabilities and generates structured implementation roadmaps with initiatives, dependencies, timelines, budget estimates and measurable KPIs.
 
-## Project overview
+## Overview
 
-The application follows this workflow:
+Digital transformation requires organisations to align business objectives, technology investments, operational capabilities and strategic priorities.
 
-`Business Input → Planner → Retrieval → Canvas Analysis → Strategist → Roadmap Generator → Evaluator`
+Roadmap Studio addresses this challenge through an orchestrated multi-agent architecture that combines knowledge retrieval, analytical reasoning and structured roadmap generation.
 
-Its objective is to help organisations structure digital transformation initiatives, identify gaps, define priorities and generate an indicative implementation roadmap.
+The application uses a Streamlit interface to provide an interactive environment for business analysis, knowledge exploration, agent execution and roadmap generation.
 
-## Key features
+## Key Features
 
-- **Multi-agent architecture:** Planner, Retrieval, Canvas Analysis, Strategist, Roadmap Generator and Evaluator.
-- **Multi-LLM routing:** Gemini and Groq providers, with optional local Ollama integration.
-- **Local RAG:** Retrieval from a configurable knowledge corpus using a persistent vector index.
-- **Digital transformation frameworks:** Wade's framework and the Marc Peter Digital Transformation Canvas.
-- **Roadmap generation:** Initiatives, dependencies, timelines, milestones, budget ranges and KPIs.
-- **Evaluation:** Automated checks for consistency, budget constraints, dependencies and framework coverage.
-- **Optimisation:** Caching, context limits, model selection, retry handling and conditional refinement.
-- **Responsible AI:** Governance, GDPR considerations, transparency and sustainability principles.
-- **Streamlit interface:** Interactive pages for analysis, RAG exploration, agent activity, roadmaps and model management.
+### 1. Multi-Agent Architecture
 
-## Architecture
+The system uses specialised agents, each responsible for a specific stage of the transformation planning process:
+
+- **Planner Agent:** Organises the analysis workflow and identifies required information.
+- **Retrieval Agent:** Retrieves relevant knowledge from the configured document corpus.
+- **Canvas Analysis Agent:** Analyses business capabilities and digital transformation dimensions.
+- **Strategist Agent:** Identifies strategic priorities and transformation opportunities.
+- **Roadmap Generator Agent:** Produces structured initiatives, milestones and implementation plans.
+- **Evaluator Agent:** Evaluates roadmap consistency, dependencies, budget constraints and framework coverage.
+
+### 2. Multi-LLM Orchestration
+
+The platform supports multiple model providers through a configurable integration layer.
+
+Supported integrations include:
+
+- Google Gemini
+- Groq
+- Ollama for optional local model inference
+
+The architecture supports model selection, provider routing, fallback handling and configurable model settings.
+
+### 3. Retrieval-Augmented Generation
+
+The RAG pipeline provides knowledge-grounded context to the AI agents.
+
+Its capabilities include:
+
+- Document ingestion and processing.
+- Text extraction and chunking.
+- Embedding generation where supported.
+- Persistent vector indexing.
+- Context retrieval.
+- Integration of retrieved information into agent workflows.
+
+The system supports FAISS-based vector retrieval and optional semantic embedding backends, with lexical retrieval fallback where configured.
+
+### 4. Digital Transformation Frameworks
+
+The platform incorporates digital transformation concepts and frameworks, including:
+
+- Wade's Digital Business Strategy framework.
+- Marc Peter's Digital Transformation Canvas.
+
+These frameworks support structured analysis of organisational capabilities, strategic alignment and transformation opportunities.
+
+### 5. Intelligent Roadmap Generation
+
+The application generates structured transformation plans containing:
+
+- Strategic initiatives.
+- Implementation priorities.
+- Dependencies.
+- Indicative timelines.
+- Milestones.
+- Budget ranges.
+- Key Performance Indicators (KPIs).
+
+Generated roadmaps are intended to support planning and decision-making rather than replace professional business assessments.
+
+### 6. Roadmap Evaluation
+
+An evaluation layer performs automated checks on generated roadmaps, including:
+
+- Structural consistency.
+- Dependency validation.
+- Budget constraint checks.
+- Framework coverage.
+- Strategic alignment.
+
+### 7. Responsible AI
+
+Responsible AI considerations are integrated into the project design.
+
+Key considerations include:
+
+- Human validation of AI-generated recommendations.
+- Transparency around generated information.
+- Environment-based API key management.
+- GDPR considerations.
+- Governance and accountability.
+- Awareness of computational resource consumption.
+- Indicative rather than guaranteed financial estimates.
+
+## System Architecture
+
+The application follows a modular architecture that separates agent orchestration, LLM integrations, knowledge retrieval, business logic and user interaction.
+
+```text
+                    BUSINESS INPUT
+                          |
+                          v
+                  PLANNER AGENT
+                          |
+                          v
+                   RETRIEVAL AGENT
+                          |
+                          v
+                 KNOWLEDGE RETRIEVAL
+                          |
+                          v
+               CANVAS ANALYSIS AGENT
+                          |
+                          v
+                  STRATEGIST AGENT
+                          |
+                          v
+               ROADMAP GENERATOR AGENT
+                          |
+                          v
+                  EVALUATOR AGENT
+                          |
+                          v
+                STRUCTURED ROADMAP
+                          |
+                          v
+                  STREAMLIT UI
+```
+
+### Architectural Components
 
 | Component | Responsibility |
 |---|---|
-| `agents/` | Specialised agents and orchestration |
+| `agents/` | Specialised AI agents and orchestration |
 | `config/` | Application settings and model configuration |
-| `llm/` | Provider integrations, model routing and fallback |
+| `llm/` | LLM providers, routing and fallback mechanisms |
 | `prompts/` | Reusable agent prompt templates |
-| `rag/` | Document ingestion, chunking, embeddings and retrieval |
-| `schemas/` | Structured data models |
-| `services/` | Analysis, export and history services |
-| `ui/` | Streamlit application and pages |
-| `utils/` | Caching, security and text utilities |
+| `rag/` | Document processing, indexing and retrieval |
+| `schemas/` | Structured data models and validation |
+| `services/` | Application services, analysis and exports |
+| `tools/` | Agent tools and supporting integrations |
+| `ui/` | Streamlit application and interface pages |
+| `utils/` | Shared utilities, caching and security |
 | `tests/` | Automated test suite |
-| `documentation/` | Architecture, experiments and Responsible AI documentation |
+| `documentation/` | Technical and Responsible AI documentation |
+| `scripts/` | Supporting development and execution scripts |
 
-## Technology stack
+## Technology Stack
 
+**Programming Language**
 - Python
+
+**Artificial Intelligence and Machine Learning**
+- Large Language Models
+- Multi-Agent Systems
+- Retrieval-Augmented Generation
+- FAISS
+- NumPy
+- Sentence Transformers (optional)
+
+**LLM Providers**
+- Google Gemini
+- Groq
+- Ollama
+
+**Application Development**
 - Streamlit
-- Gemini API
-- Groq API
-- Optional Ollama
-- FAISS / NumPy vector retrieval
-- Sentence Transformers (optional semantic embedding backend)
 - Pydantic
+- Pandas
+- Plotly
+
+**Document Processing**
+- PyMuPDF
+- ReportLab
+
+**Development and Testing**
+- Git
+- GitHub
 - Pytest
+- Python Virtual Environments
 
 ## Requirements
 
 - Python 3.10–3.12
 - 4–8 GB RAM recommended
-- Internet connection for hosted LLM providers
-- API keys for Gemini and/or Groq when using live provider mode
+- Internet connectivity for hosted LLM providers
+- Gemini and/or Groq API credentials for live provider usage
+- Ollama installation and a compatible local model for local inference
+
+Actual resource requirements depend on the selected models and retrieval configuration.
 
 ## Installation
 
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/roadmap-studio-multi-llm-rag.git
-cd roadmap-studio-multi-llm-rag
+git clone https://github.com/Kenil-Bhungani/multi-agent-llm-rag-roadmap.git
+cd multi-agent-llm-rag-roadmap
 ```
 
-Create and activate a virtual environment:
+### 2. Create a Virtual Environment
 
 **Windows PowerShell**
+
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-**macOS / Linux**
+**Linux / macOS**
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 ```
 
-Install dependencies:
+### 3. Install Dependencies
 
 ```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
+### 4. Configure Environment Variables
+
 Create your local environment file:
 
-```bash
-# Windows
-Copy-Item .env.example .env
+**Windows PowerShell**
 
-# macOS / Linux
+```powershell
+Copy-Item .env.example .env
+```
+
+**Linux / macOS**
+
+```bash
 cp .env.example .env
 ```
 
-Add your own API keys to `.env`. Never commit this file.
+Configure the required API credentials in `.env`.
 
-## Model configuration
-
-The project supports Gemini and Groq, with optional Ollama for local inference.
-
-Example model configuration:
+Example:
 
 ```dotenv
 GEMINI_API_KEY=
 GROQ_API_KEY=
 
-GEMINI_FAST_MODEL=gemini-3.5-flash-lite
-GEMINI_STRONG_MODEL=gemini-3.5-flash
+GEMINI_FAST_MODEL=your_fast_model
+GEMINI_STRONG_MODEL=your_strong_model
 
-GROQ_FAST_MODEL=openai/gpt-oss-20b
-GROQ_STRONG_MODEL=openai/gpt-oss-120b
+GROQ_FAST_MODEL=your_fast_model
+GROQ_STRONG_MODEL=your_strong_model
 
 FORCE_DEMO_MODE=false
 CACHE_ENABLED=true
 ```
 
-Model availability and API quotas can change. Check the provider's current model catalogue and your account access if a model is unavailable.
+Use model identifiers supported by your provider account and the application's configuration.
 
-## Running the application
+**Security:** Never commit `.env` or expose API keys, tokens or private credentials in source code.
+
+### 5. Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-Open the local address displayed in the terminal, normally:
+Open the local application:
 
-`http://localhost:8501`
+```text
+http://localhost:8501
+```
 
-For a demonstration, use the example business case included in `data/examples/example_case.txt`.
+## Knowledge Base and RAG Configuration
 
-## Knowledge corpus
+Roadmap Studio uses a configurable knowledge corpus to provide relevant context during business analysis.
 
-The application uses a local document corpus for retrieval.
+The original reference documents and generated vector database are not distributed with the repository.
 
-The original reference PDFs and generated vector database are not included in this public repository. This avoids redistributing source materials without confirming their licences and keeps generated index files out of version control.
+To configure your own knowledge base:
 
-To use document-grounded retrieval:
+1. Obtain appropriate reference documents.
+2. Add documents through the supported application workflow.
+3. Process and index the documents.
+4. Configure the retrieval backend.
+5. Verify retrieved information through the RAG Explorer.
 
-1. Obtain the relevant reference documents with permission to use them.
-2. Add them through the application's supported corpus workflow.
-3. Rebuild the index from the application settings.
-4. Verify retrieval results in the RAG Explorer.
-
-The application may use a lexical fallback if the optional semantic embedding dependencies are unavailable.
+The application may use a lexical retrieval fallback when optional semantic embedding dependencies are unavailable.
 
 ## Testing
 
-Run the automated test suite:
+The project includes an automated test suite covering core application components and workflows.
+
+Execute the tests using:
 
 ```bash
 python -m pytest -q
 ```
 
-**Development verification:** 44 automated tests passed in the local development environment. The test suite uses mocked LLM responses for offline testing; passing tests do not guarantee that every external provider interaction will work.
+**Development verification:** 44 automated tests passed in the original local development environment.
 
-Gemini and Groq live provider calls were also tested during development.
+The tests use mocked LLM responses for offline verification. This does not guarantee that external API integrations, provider quotas or live model responses will always work.
 
-## Responsible AI
+## Responsible AI and Limitations
 
-Roadmap Studio incorporates responsible AI considerations into its design:
+Roadmap Studio is designed as a decision-support prototype.
 
-- Local retrieval to support source-grounded outputs.
-- Explicit handling of missing information.
-- Evaluation checks for roadmap consistency.
-- Human review of generated recommendations.
-- Environment-based API key management.
-- Consideration of GDPR, governance and sustainability.
-- Indicative budgets and timelines rather than guaranteed estimates.
+Important considerations:
 
-Generated roadmaps should be reviewed by qualified business stakeholders before implementation. Do not submit confidential or personal information to external LLM providers without appropriate authorisation and safeguards.
-
-See `documentation/responsible_ai.md` for further details.
-
-## Current limitations
-
-- Generated recommendations require human validation.
-- Budget estimates are indicative, not commercial quotations.
-- Semantic retrieval depends on the selected embedding backend and its availability.
-- External model availability, quotas and behaviour depend on provider services.
-- The application is a prototype and does not provide production-grade user authentication or encryption at rest.
+- Generated recommendations require human review.
+- Budget estimates are indicative and are not commercial quotations.
+- Timelines depend on organisational circumstances and implementation capacity.
+- External LLM providers may process submitted information according to their respective policies.
+- Confidential business information should not be submitted without appropriate authorisation.
+- The application does not currently provide production-grade user authentication or encryption at rest.
 - Energy consumption and actual inference costs are not comprehensively measured.
 
-## Repository structure
+For additional information, refer to the documentation in the `documentation/` directory.
 
-```text
-roadmap-studio-multi-llm-rag/
-├── agents/
-├── config/
-├── data/
-│   └── examples/
-├── documentation/
-├── exports/
-├── llm/
-├── prompts/
-├── rag/
-├── schemas/
-├── scripts/
-├── services/
-├── tests/
-├── tools/
-├── ui/
-├── utils/
-├── .env.example
-├── .gitignore
-├── app.py
-├── pytest.ini
-├── requirements.txt
-└── README.md
-```
+## Project Context
 
-## Academic context
+Developed as part of the MSc Artificial Intelligence programme at **ECE Paris**, for the academic subject:
 
-Developed as an MSc AI project for the subject **Multi-LLM Architectures & Eco-Responsible AI**, ECE Paris, academic year 2026–2027.
+**Multi-LLM Architectures & Eco-Responsible AI**
+
+Academic Year: 2026–2027
+
+## Future Development
+
+Potential development directions include:
+
+- Enhanced agent coordination and orchestration.
+- Improved retrieval and document-grounding mechanisms.
+- Expanded LLM provider integrations.
+- More comprehensive roadmap evaluation.
+- Advanced observability and execution tracing.
+- Reproducible performance and cost evaluation.
+- Improved deployment and security capabilities.
 
 ## License
 
-No open-source licence has been added yet. Unless a licence is added, the default copyright rules apply; reuse and redistribution are not automatically permitted.
+No open-source licence has currently been assigned to this project.
+
+Unless a licence is added, the project remains subject to default copyright rules. Reuse, modification and redistribution are not automatically permitted.
+
+## Author
+
+**Kenil Bhungani**
+
+MSc Artificial Intelligence Student  
+ECE Paris, France
+
+GitHub: [Kenil-Bhungani](https://github.com/Kenil-Bhungani)

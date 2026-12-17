@@ -1,62 +1,116 @@
-
-# Secrets and environment variables
+# ==========================================
+# Environment variables and secrets
+# ==========================================
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
 secrets/
 credentials/
+.streamlit/secrets.toml
 
+# ==========================================
 # Python virtual environments
+# ==========================================
 .venv/
-.venv_broken_20261204/
 venv/
 env/
+ENV/
 
-# Python cache and test files
+# ==========================================
+# Python cache and compiled files
+# ==========================================
 __pycache__/
 *.py[cod]
+*$py.class
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.pytype/
+.coverage
+.coverage.*
+htmlcov/
 
-# IDE and operating system
+# ==========================================
+# IDE and editor files
+# ==========================================
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Operating system files
+# ==========================================
 .DS_Store
 Thumbs.db
+Desktop.ini
 
+# ==========================================
 # Logs and temporary files
+# ==========================================
 *.log
 *.tmp
+*.bak
 .cache/
 cache/
 tmp/
 temp/
 
-# Local data and generated RAG files
+# ==========================================
+# Generated RAG data and indexes
+# ==========================================
 data/cache/
 data/history/
 data/vector_db/
 data/corpus/
+*.faiss
+*.index
 
-# Copyrighted or externally sourced example material
-data/examples/DigitalProf*
-data/examples/sample_output/
-
+# ==========================================
 # Generated exports
+# ==========================================
 exports/*
 !exports/.gitkeep
 
-# Streamlit secrets
-.streamlit/secrets.toml
+# ==========================================
+# Local datasets and external materials
+# ==========================================
+data/examples/DigitalProf*
+data/examples/sample_output/
 
-# Internal academic submission checklist
+# ==========================================
+# Academic submission-only files
+# ==========================================
 SUBMISSION_CHECKLIST.md
-
-# Outdated or assignment-specific deliverables
 documentation/Project_Report.pdf
 documentation/Project_Presentation.pptx
 documentation/report_src/
 documentation/Presentation_Script.md
+
+# ==========================================
+# Optional local model files
+# ==========================================
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+
+# ==========================================
+# Build artifacts
+# ==========================================
+build/
+dist/
+*.egg-info/
+.ipynb_checkpoints/
+
+
+# Trunk temporary and generated files
+.trunk/logs/
+.trunk/out/
+.trunk/tmp/
